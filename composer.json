@@ -1,0 +1,6 @@
+{
+    "require": {
+        "stripe/stripe-php": "^13.0",
+        "razorpay/razorpay": "^2.9"
+    }
+}

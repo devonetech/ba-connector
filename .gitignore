@@ -1,0 +1,18 @@
+# Ignore database exports
+*.sql
+
+# Ignore environment files
+.env
+
+# Ignore logs
+*.log
+
+# Ignore vendor if large
+/vendor/
+
+# Ignore node modules
+/node_modules/
+
+# Ignore system files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,1198 @@
+
+
+---- NEW EVENT ----
+{
+  "id": "evt_1T0NQuCslrdW3yBMpdc6iQB9",
+  "object": "event",
+  "api_version": "2020-08-27",
+  "created": 1770993203,
+  "data": {
+    "object": {
+      "id": "cs_test_a1JAqqCortHvgv0W0f7i5eI7mB8hUcvp85x0r4o6e8sty93rh7GRWXsHGZ",
+      "object": "checkout.session",
+      "adaptive_pricing": {
+        "enabled": false
+      },
+      "after_expiration": null,
+      "allow_promotion_codes": null,
+      "amount_subtotal": 199900,
+      "amount_total": 199900,
+      "automatic_tax": {
+        "enabled": false,
+        "liability": null,
+        "provider": null,
+        "status": null
+      },
+      "billing_address_collection": null,
+      "branding_settings": {
+        "background_color": "#ffffff",
+        "border_style": "rounded",
+        "button_color": "#0074d4",
+        "display_name": "Donate For India",
+        "font_family": "default",
+        "icon": {
+          "file": "file_1M7fkLCslrdW3yBMHecyIf65",
+          "type": "file"
+        },
+        "logo": null
+      },
+      "cancel_url": "https://ppc.natrajwebdesign.com/pricing.php",
+      "client_reference_id": null,
+      "client_secret": null,
+      "collected_information": {
+        "business_name": null,
+        "individual_name": null,
+        "shipping_details": null
+      },
+      "consent": null,
+      "consent_collection": null,
+      "created": 1770993168,
+      "currency": "usd",
+      "currency_conversion": null,
+      "custom_fields": [],
+      "custom_text": {
+        "after_submit": null,
+        "shipping_address": null,
+        "submit": null,
+        "terms_of_service_acceptance": null
+      },
+      "customer": null,
+      "customer_account": null,
+      "customer_creation": "if_required",
+      "customer_details": {
+        "address": {
+          "city": "sheikhpura",
+          "country": "IN",
+          "line1": "bihta",
+          "line2": null,
+          "postal_code": "811105",
+          "state": "BR"
+        },
+        "business_name": null,
+        "email": "devnyadav1988@gmail.com",
+        "individual_name": null,
+        "name": "dev yadav",
+        "phone": null,
+        "tax_exempt": "none",
+        "tax_ids": []
+      },
+      "customer_email": "devnyadav1988@gmail.com",
+      "discounts": [],
+      "expires_at": 1771079568,
+      "invoice": null,
+      "invoice_creation": {
+        "enabled": false,
+        "invoice_data": {
+          "account_tax_ids": null,
+          "custom_fields": null,
+          "description": null,
+          "footer": null,
+          "issuer": null,
+          "metadata": {},
+          "rendering_options": null
+        }
+      },
+      "livemode": false,
+      "locale": null,
+      "metadata": {},
+      "mode": "payment",
+      "origin_context": null,
+      "payment_intent": "pi_1T0NQqCslrdW3yBMwNmXkzEq",
+      "payment_link": null,
+      "payment_method_collection": "if_required",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "payment_status": "paid",
+      "permissions": null,
+      "phone_number_collection": {
+        "enabled": false
+      },
+      "recovered_from": null,
+      "saved_payment_method_options": null,
+      "setup_intent": null,
+      "shipping": null,
+      "shipping_address_collection": null,
+      "shipping_options": [],
+      "shipping_rate": null,
+      "status": "complete",
+      "submit_type": null,
+      "subscription": null,
+      "success_url": "https://ppc.natrajwebdesign.com/success.php?session_id={CHECKOUT_SESSION_ID}",
+      "total_details": {
+        "amount_discount": 0,
+        "amount_shipping": 0,
+        "amount_tax": 0
+      },
+      "ui_mode": "hosted",
+      "url": null,
+      "wallet_options": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
+Checkout completed for: devnyadav1988@gmail.com
+
+---- NEW EVENT ----
+{
+  "id": "evt_1T0NV3CslrdW3yBMD6C9RMV7",
+  "object": "event",
+  "api_version": "2020-08-27",
+  "created": 1770993460,
+  "data": {
+    "object": {
+      "id": "cs_test_a1u6amZ85SysiKPcZLCTVz81wsgZHhsY4qz9Q0NYbkBubvCeadWTnrFNhZ",
+      "object": "checkout.session",
+      "adaptive_pricing": {
+        "enabled": false
+      },
+      "after_expiration": null,
+      "allow_promotion_codes": null,
+      "amount_subtotal": 9999,
+      "amount_total": 9999,
+      "automatic_tax": {
+        "enabled": false,
+        "liability": null,
+        "provider": null,
+        "status": null
+      },
+      "billing_address_collection": null,
+      "branding_settings": {
+        "background_color": "#ffffff",
+        "border_style": "rounded",
+        "button_color": "#0074d4",
+        "display_name": "Donate For India",
+        "font_family": "default",
+        "icon": {
+          "file": "file_1M7fkLCslrdW3yBMHecyIf65",
+          "type": "file"
+        },
+        "logo": null
+      },
+      "cancel_url": "https://ppc.natrajwebdesign.com/pricing.php",
+      "client_reference_id": null,
+      "client_secret": null,
+      "collected_information": {
+        "business_name": null,
+        "individual_name": null,
+        "shipping_details": null
+      },
+      "consent": null,
+      "consent_collection": null,
+      "created": 1770993429,
+      "currency": "usd",
+      "currency_conversion": null,
+      "custom_fields": [],
+      "custom_text": {
+        "after_submit": null,
+        "shipping_address": null,
+        "submit": null,
+        "terms_of_service_acceptance": null
+      },
+      "customer": null,
+      "customer_account": null,
+      "customer_creation": "if_required",
+      "customer_details": {
+        "address": {
+          "city": "sheikh",
+          "country": "IN",
+          "line1": "Bihta",
+          "line2": null,
+          "postal_code": "811105",
+          "state": "BR"
+        },
+        "business_name": null,
+        "email": "devnyadav1988@gmail.com",
+        "individual_name": null,
+        "name": "dev yadav",
+        "phone": null,
+        "tax_exempt": "none",
+        "tax_ids": []
+      },
+      "customer_email": "devnyadav1988@gmail.com",
+      "discounts": [],
+      "expires_at": 1771079829,
+      "invoice": null,
+      "invoice_creation": {
+        "enabled": false,
+        "invoice_data": {
+          "account_tax_ids": null,
+          "custom_fields": null,
+          "description": null,
+          "footer": null,
+          "issuer": null,
+          "metadata": {},
+          "rendering_options": null
+        }
+      },
+      "livemode": false,
+      "locale": null,
+      "metadata": {},
+      "mode": "payment",
+      "origin_context": null,
+      "payment_intent": "pi_1T0NV0CslrdW3yBM1epAmOwc",
+      "payment_link": null,
+      "payment_method_collection": "if_required",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "payment_status": "paid",
+      "permissions": null,
+      "phone_number_collection": {
+        "enabled": false
+      },
+      "recovered_from": null,
+      "saved_payment_method_options": null,
+      "setup_intent": null,
+      "shipping": null,
+      "shipping_address_collection": null,
+      "shipping_options": [],
+      "shipping_rate": null,
+      "status": "complete",
+      "submit_type": null,
+      "subscription": null,
+      "success_url": "https://ppc.natrajwebdesign.com/success.php?session_id={CHECKOUT_SESSION_ID}",
+      "total_details": {
+        "amount_discount": 0,
+        "amount_shipping": 0,
+        "amount_tax": 0
+      },
+      "ui_mode": "hosted",
+      "url": null,
+      "wallet_options": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
+Checkout completed for: devnyadav1988@gmail.com
+Order updated to paid
+
+
+---- NEW EVENT ----
+{
+  "id": "evt_1T0PBoCslrdW3yBMkZlpEdXT",
+  "object": "event",
+  "api_version": "2020-08-27",
+  "created": 1770999955,
+  "data": {
+    "object": {
+      "id": "cs_test_a1kh1dN9QfEbnYhsVCT2tXY1MSw65u5KOCcM84YOICbJnq2sAVnqLrL5H2",
+      "object": "checkout.session",
+      "adaptive_pricing": {
+        "enabled": false
+      },
+      "after_expiration": null,
+      "allow_promotion_codes": null,
+      "amount_subtotal": 9999,
+      "amount_total": 9999,
+      "automatic_tax": {
+        "enabled": false,
+        "liability": null,
+        "provider": null,
+        "status": null
+      },
+      "billing_address_collection": null,
+      "branding_settings": {
+        "background_color": "#ffffff",
+        "border_style": "rounded",
+        "button_color": "#0074d4",
+        "display_name": "Donate For India",
+        "font_family": "default",
+        "icon": {
+          "file": "file_1M7fkLCslrdW3yBMHecyIf65",
+          "type": "file"
+        },
+        "logo": null
+      },
+      "cancel_url": "https://ppc.natrajwebdesign.com/pricing.php",
+      "client_reference_id": null,
+      "client_secret": null,
+      "collected_information": {
+        "business_name": null,
+        "individual_name": null,
+        "shipping_details": null
+      },
+      "consent": null,
+      "consent_collection": null,
+      "created": 1770999922,
+      "currency": "usd",
+      "currency_conversion": null,
+      "custom_fields": [],
+      "custom_text": {
+        "after_submit": null,
+        "shipping_address": null,
+        "submit": null,
+        "terms_of_service_acceptance": null
+      },
+      "customer": null,
+      "customer_account": null,
+      "customer_creation": "if_required",
+      "customer_details": {
+        "address": {
+          "city": "shk",
+          "country": "IN",
+          "line1": "bihta",
+          "line2": null,
+          "postal_code": "811105",
+          "state": "BR"
+        },
+        "business_name": null,
+        "email": "devnyadav1988@gmail.com",
+        "individual_name": null,
+        "name": "dev yadav",
+        "phone": null,
+        "tax_exempt": "none",
+        "tax_ids": []
+      },
+      "customer_email": "devnyadav1988@gmail.com",
+      "discounts": [],
+      "expires_at": 1771086322,
+      "invoice": null,
+      "invoice_creation": {
+        "enabled": false,
+        "invoice_data": {
+          "account_tax_ids": null,
+          "custom_fields": null,
+          "description": null,
+          "footer": null,
+          "issuer": null,
+          "metadata": {},
+          "rendering_options": null
+        }
+      },
+      "livemode": false,
+      "locale": null,
+      "metadata": {},
+      "mode": "payment",
+      "origin_context": null,
+      "payment_intent": "pi_1T0PBkCslrdW3yBMMrB73Ndx",
+      "payment_link": null,
+      "payment_method_collection": "if_required",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "payment_status": "paid",
+      "permissions": null,
+      "phone_number_collection": {
+        "enabled": false
+      },
+      "recovered_from": null,
+      "saved_payment_method_options": null,
+      "setup_intent": null,
+      "shipping": null,
+      "shipping_address_collection": null,
+      "shipping_options": [],
+      "shipping_rate": null,
+      "status": "complete",
+      "submit_type": null,
+      "subscription": null,
+      "success_url": "https://ppc.natrajwebdesign.com/success.php?session_id={CHECKOUT_SESSION_ID}",
+      "total_details": {
+        "amount_discount": 0,
+        "amount_shipping": 0,
+        "amount_tax": 0
+      },
+      "ui_mode": "hosted",
+      "url": null,
+      "wallet_options": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
+Checkout completed for: devnyadav1988@gmail.com
+Update executed OK
+
+License generated: 5B687C3B-B81C2190-14B6EE1D
+
+
+---- NEW EVENT ----
+{
+  "id": "evt_1T0OHvCslrdW3yBMimNEko7t",
+  "object": "event",
+  "api_version": "2020-08-27",
+  "created": 1770996490,
+  "data": {
+    "object": {
+      "id": "cs_test_a1Gmf3t7X80qG4jdFF29oPItopHctz6EtGMNLxRa6jrGM3KeFAGzgdMSUu",
+      "object": "checkout.session",
+      "adaptive_pricing": {
+        "enabled": false
+      },
+      "after_expiration": null,
+      "allow_promotion_codes": null,
+      "amount_subtotal": 9999,
+      "amount_total": 9999,
+      "automatic_tax": {
+        "enabled": false,
+        "liability": null,
+        "provider": null,
+        "status": null
+      },
+      "billing_address_collection": null,
+      "branding_settings": {
+        "background_color": "#ffffff",
+        "border_style": "rounded",
+        "button_color": "#0074d4",
+        "display_name": "Donate For India",
+        "font_family": "default",
+        "icon": {
+          "file": "file_1M7fkLCslrdW3yBMHecyIf65",
+          "type": "file"
+        },
+        "logo": null
+      },
+      "cancel_url": "https://ppc.natrajwebdesign.com/pricing.php",
+      "client_reference_id": null,
+      "client_secret": null,
+      "collected_information": {
+        "business_name": null,
+        "individual_name": null,
+        "shipping_details": null
+      },
+      "consent": null,
+      "consent_collection": null,
+      "created": 1770996458,
+      "currency": "usd",
+      "currency_conversion": null,
+      "custom_fields": [],
+      "custom_text": {
+        "after_submit": null,
+        "shipping_address": null,
+        "submit": null,
+        "terms_of_service_acceptance": null
+      },
+      "customer": null,
+      "customer_account": null,
+      "customer_creation": "if_required",
+      "customer_details": {
+        "address": {
+          "city": "shk",
+          "country": "IN",
+          "line1": "bihta",
+          "line2": null,
+          "postal_code": "811105",
+          "state": "BR"
+        },
+        "business_name": null,
+        "email": "devnyadav1988@gmail.com",
+        "individual_name": null,
+        "name": "devyadav",
+        "phone": null,
+        "tax_exempt": "none",
+        "tax_ids": []
+      },
+      "customer_email": "devnyadav1988@gmail.com",
+      "discounts": [],
+      "expires_at": 1771082858,
+      "invoice": null,
+      "invoice_creation": {
+        "enabled": false,
+        "invoice_data": {
+          "account_tax_ids": null,
+          "custom_fields": null,
+          "description": null,
+          "footer": null,
+          "issuer": null,
+          "metadata": {},
+          "rendering_options": null
+        }
+      },
+      "livemode": false,
+      "locale": null,
+      "metadata": {},
+      "mode": "payment",
+      "origin_context": null,
+      "payment_intent": "pi_1T0OHsCslrdW3yBMtqU74B8M",
+      "payment_link": null,
+      "payment_method_collection": "if_required",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "payment_status": "paid",
+      "permissions": null,
+      "phone_number_collection": {
+        "enabled": false
+      },
+      "recovered_from": null,
+      "saved_payment_method_options": null,
+      "setup_intent": null,
+      "shipping": null,
+      "shipping_address_collection": null,
+      "shipping_options": [],
+      "shipping_rate": null,
+      "status": "complete",
+      "submit_type": null,
+      "subscription": null,
+      "success_url": "https://ppc.natrajwebdesign.com/success.php?session_id={CHECKOUT_SESSION_ID}",
+      "total_details": {
+        "amount_discount": 0,
+        "amount_shipping": 0,
+        "amount_tax": 0
+      },
+      "ui_mode": "hosted",
+      "url": null,
+      "wallet_options": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
+Checkout completed for: devnyadav1988@gmail.com
+Update executed OK
+
+License generated: E04928B7-81453A1D-FC951E04
+
+
+---- NEW EVENT ----
+{
+  "id": "evt_1T0OxoCslrdW3yBM6uOm24uO",
+  "object": "event",
+  "api_version": "2020-08-27",
+  "created": 1770999087,
+  "data": {
+    "object": {
+      "id": "cs_test_a1LhUiaIWpmFzh3i3gLhZR1mYSaeIT7g9pWPorwFCvMopkSlJdbwm1Fwsc",
+      "object": "checkout.session",
+      "adaptive_pricing": {
+        "enabled": false
+      },
+      "after_expiration": null,
+      "allow_promotion_codes": null,
+      "amount_subtotal": 199900,
+      "amount_total": 199900,
+      "automatic_tax": {
+        "enabled": false,
+        "liability": null,
+        "provider": null,
+        "status": null
+      },
+      "billing_address_collection": null,
+      "branding_settings": {
+        "background_color": "#ffffff",
+        "border_style": "rounded",
+        "button_color": "#0074d4",
+        "display_name": "Donate For India",
+        "font_family": "default",
+        "icon": {
+          "file": "file_1M7fkLCslrdW3yBMHecyIf65",
+          "type": "file"
+        },
+        "logo": null
+      },
+      "cancel_url": "https://ppc.natrajwebdesign.com/pricing.php",
+      "client_reference_id": null,
+      "client_secret": null,
+      "collected_information": {
+        "business_name": null,
+        "individual_name": null,
+        "shipping_details": null
+      },
+      "consent": null,
+      "consent_collection": null,
+      "created": 1770999060,
+      "currency": "usd",
+      "currency_conversion": null,
+      "custom_fields": [],
+      "custom_text": {
+        "after_submit": null,
+        "shipping_address": null,
+        "submit": null,
+        "terms_of_service_acceptance": null
+      },
+      "customer": null,
+      "customer_account": null,
+      "customer_creation": "if_required",
+      "customer_details": {
+        "address": {
+          "city": "shk",
+          "country": "IN",
+          "line1": "bihta",
+          "line2": null,
+          "postal_code": "811105",
+          "state": "BR"
+        },
+        "business_name": null,
+        "email": "devnyadav1988@gmail.com",
+        "individual_name": null,
+        "name": "devyadav",
+        "phone": null,
+        "tax_exempt": "none",
+        "tax_ids": []
+      },
+      "customer_email": "devnyadav1988@gmail.com",
+      "discounts": [],
+      "expires_at": 1771085460,
+      "invoice": null,
+      "invoice_creation": {
+        "enabled": false,
+        "invoice_data": {
+          "account_tax_ids": null,
+          "custom_fields": null,
+          "description": null,
+          "footer": null,
+          "issuer": null,
+          "metadata": {},
+          "rendering_options": null
+        }
+      },
+      "livemode": false,
+      "locale": null,
+      "metadata": {},
+      "mode": "payment",
+      "origin_context": null,
+      "payment_intent": "pi_1T0OxkCslrdW3yBMyKnetYOW",
+      "payment_link": null,
+      "payment_method_collection": "if_required",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "payment_status": "paid",
+      "permissions": null,
+      "phone_number_collection": {
+        "enabled": false
+      },
+      "recovered_from": null,
+      "saved_payment_method_options": null,
+      "setup_intent": null,
+      "shipping": null,
+      "shipping_address_collection": null,
+      "shipping_options": [],
+      "shipping_rate": null,
+      "status": "complete",
+      "submit_type": null,
+      "subscription": null,
+      "success_url": "https://ppc.natrajwebdesign.com/success.php?session_id={CHECKOUT_SESSION_ID}",
+      "total_details": {
+        "amount_discount": 0,
+        "amount_shipping": 0,
+        "amount_tax": 0
+      },
+      "ui_mode": "hosted",
+      "url": null,
+      "wallet_options": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
+Checkout completed for: devnyadav1988@gmail.com
+Update executed OK
+
+License generated: 0E1891A6-782884A1-2A17AF89
+
+
+---- NEW EVENT ----
+{
+  "id": "evt_1T0dIoCslrdW3yBMBU7WYxjO",
+  "object": "event",
+  "api_version": "2020-08-27",
+  "created": 1771054205,
+  "data": {
+    "object": {
+      "id": "cs_test_a1RCFdgRVfFy5ABw3lvY3jHT8DhvCDLYvSgNh9WUwBaVtJtvloXkWXIgPR",
+      "object": "checkout.session",
+      "adaptive_pricing": {
+        "enabled": false
+      },
+      "after_expiration": null,
+      "allow_promotion_codes": null,
+      "amount_subtotal": 199900,
+      "amount_total": 199900,
+      "automatic_tax": {
+        "enabled": false,
+        "liability": null,
+        "provider": null,
+        "status": null
+      },
+      "billing_address_collection": null,
+      "branding_settings": {
+        "background_color": "#ffffff",
+        "border_style": "rounded",
+        "button_color": "#0074d4",
+        "display_name": "Donate For India",
+        "font_family": "default",
+        "icon": {
+          "file": "file_1M7fkLCslrdW3yBMHecyIf65",
+          "type": "file"
+        },
+        "logo": null
+      },
+      "cancel_url": "https://ppc.natrajwebdesign.com/pricing.php",
+      "client_reference_id": null,
+      "client_secret": null,
+      "collected_information": {
+        "business_name": null,
+        "individual_name": null,
+        "shipping_details": null
+      },
+      "consent": null,
+      "consent_collection": null,
+      "created": 1771054176,
+      "currency": "usd",
+      "currency_conversion": null,
+      "custom_fields": [],
+      "custom_text": {
+        "after_submit": null,
+        "shipping_address": null,
+        "submit": null,
+        "terms_of_service_acceptance": null
+      },
+      "customer": null,
+      "customer_account": null,
+      "customer_creation": "if_required",
+      "customer_details": {
+        "address": {
+          "city": "shk",
+          "country": "IN",
+          "line1": "bihta",
+          "line2": null,
+          "postal_code": "811105",
+          "state": "BR"
+        },
+        "business_name": null,
+        "email": "devnyadav1988@gmail.com",
+        "individual_name": null,
+        "name": "dev yadav",
+        "phone": null,
+        "tax_exempt": "none",
+        "tax_ids": []
+      },
+      "customer_email": "devnyadav1988@gmail.com",
+      "discounts": [],
+      "expires_at": 1771140576,
+      "invoice": null,
+      "invoice_creation": {
+        "enabled": false,
+        "invoice_data": {
+          "account_tax_ids": null,
+          "custom_fields": null,
+          "description": null,
+          "footer": null,
+          "issuer": null,
+          "metadata": {},
+          "rendering_options": null
+        }
+      },
+      "livemode": false,
+      "locale": null,
+      "metadata": {
+        "plan_id": "1",
+        "user_id": "1",
+        "order_id": "11"
+      },
+      "mode": "payment",
+      "origin_context": null,
+      "payment_intent": "pi_1T0dIlCslrdW3yBM9eUiP0lQ",
+      "payment_link": null,
+      "payment_method_collection": "if_required",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "payment_status": "paid",
+      "permissions": null,
+      "phone_number_collection": {
+        "enabled": false
+      },
+      "recovered_from": null,
+      "saved_payment_method_options": null,
+      "setup_intent": null,
+      "shipping": null,
+      "shipping_address_collection": null,
+      "shipping_options": [],
+      "shipping_rate": null,
+      "status": "complete",
+      "submit_type": null,
+      "subscription": null,
+      "success_url": "https://ppc.natrajwebdesign.com/success.php?session_id={CHECKOUT_SESSION_ID}",
+      "total_details": {
+        "amount_discount": 0,
+        "amount_shipping": 0,
+        "amount_tax": 0
+      },
+      "ui_mode": "hosted",
+      "url": null,
+      "wallet_options": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
+Checkout completed for: devnyadav1988@gmail.com
+Update executed OK
+
+License generated: 25C3929C-EFE5792F-04D3707A
+
+
+---- NEW EVENT ----
+{
+  "id": "evt_1T0elDCslrdW3yBMbMa4b70M",
+  "object": "event",
+  "api_version": "2020-08-27",
+  "created": 1771059810,
+  "data": {
+    "object": {
+      "id": "cs_test_a1lOWMIQe28dtxWdXuThY7VE8yzJJlBebdp7HEK1b1i8xBjQzY7A4BwJne",
+      "object": "checkout.session",
+      "adaptive_pricing": {
+        "enabled": false
+      },
+      "after_expiration": null,
+      "allow_promotion_codes": null,
+      "amount_subtotal": 9999,
+      "amount_total": 9999,
+      "automatic_tax": {
+        "enabled": false,
+        "liability": null,
+        "provider": null,
+        "status": null
+      },
+      "billing_address_collection": null,
+      "branding_settings": {
+        "background_color": "#ffffff",
+        "border_style": "rounded",
+        "button_color": "#0074d4",
+        "display_name": "Donate For India",
+        "font_family": "default",
+        "icon": {
+          "file": "file_1M7fkLCslrdW3yBMHecyIf65",
+          "type": "file"
+        },
+        "logo": null
+      },
+      "cancel_url": "https://ppc.natrajwebdesign.com/pricing.php",
+      "client_reference_id": null,
+      "client_secret": null,
+      "collected_information": {
+        "business_name": null,
+        "individual_name": null,
+        "shipping_details": null
+      },
+      "consent": null,
+      "consent_collection": null,
+      "created": 1771059781,
+      "currency": "usd",
+      "currency_conversion": null,
+      "custom_fields": [],
+      "custom_text": {
+        "after_submit": null,
+        "shipping_address": null,
+        "submit": null,
+        "terms_of_service_acceptance": null
+      },
+      "customer": null,
+      "customer_account": null,
+      "customer_creation": "if_required",
+      "customer_details": {
+        "address": {
+          "city": "shk",
+          "country": "IN",
+          "line1": "bihta",
+          "line2": null,
+          "postal_code": "811105",
+          "state": "BR"
+        },
+        "business_name": null,
+        "email": "devnyadav1988@gmail.com",
+        "individual_name": null,
+        "name": "dev ayadav",
+        "phone": null,
+        "tax_exempt": "none",
+        "tax_ids": []
+      },
+      "customer_email": "devnyadav1988@gmail.com",
+      "discounts": [],
+      "expires_at": 1771146181,
+      "invoice": null,
+      "invoice_creation": {
+        "enabled": false,
+        "invoice_data": {
+          "account_tax_ids": null,
+          "custom_fields": null,
+          "description": null,
+          "footer": null,
+          "issuer": null,
+          "metadata": {},
+          "rendering_options": null
+        }
+      },
+      "livemode": false,
+      "locale": null,
+      "metadata": {
+        "plan_id": "2",
+        "user_id": "1",
+        "order_id": "15"
+      },
+      "mode": "payment",
+      "origin_context": null,
+      "payment_intent": "pi_1T0elACslrdW3yBMggon2ha5",
+      "payment_link": null,
+      "payment_method_collection": "if_required",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "payment_status": "paid",
+      "permissions": null,
+      "phone_number_collection": {
+        "enabled": false
+      },
+      "recovered_from": null,
+      "saved_payment_method_options": null,
+      "setup_intent": null,
+      "shipping": null,
+      "shipping_address_collection": null,
+      "shipping_options": [],
+      "shipping_rate": null,
+      "status": "complete",
+      "submit_type": null,
+      "subscription": null,
+      "success_url": "https://ppc.natrajwebdesign.com/success.php?session_id={CHECKOUT_SESSION_ID}",
+      "total_details": {
+        "amount_discount": 0,
+        "amount_shipping": 0,
+        "amount_tax": 0
+      },
+      "ui_mode": "hosted",
+      "url": null,
+      "wallet_options": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
+Checkout completed for: devnyadav1988@gmail.com
+Update executed OK
+
+License generated: F0726C8B-FFD48F6B-857FD139
+
+
+---- NEW EVENT ----
+{
+  "id": "evt_1T0f0TCslrdW3yBMMbmFz6cD",
+  "object": "event",
+  "api_version": "2020-08-27",
+  "created": 1771060756,
+  "data": {
+    "object": {
+      "id": "cs_test_a1wDayEoMI6aZwmNW6KUxADGZP7x5YUQSMhZMn5veeMTkdWe1J7tpiXs7K",
+      "object": "checkout.session",
+      "adaptive_pricing": {
+        "enabled": false
+      },
+      "after_expiration": null,
+      "allow_promotion_codes": null,
+      "amount_subtotal": 9999,
+      "amount_total": 9999,
+      "automatic_tax": {
+        "enabled": false,
+        "liability": null,
+        "provider": null,
+        "status": null
+      },
+      "billing_address_collection": null,
+      "branding_settings": {
+        "background_color": "#ffffff",
+        "border_style": "rounded",
+        "button_color": "#0074d4",
+        "display_name": "Donate For India",
+        "font_family": "default",
+        "icon": {
+          "file": "file_1M7fkLCslrdW3yBMHecyIf65",
+          "type": "file"
+        },
+        "logo": null
+      },
+      "cancel_url": "https://ppc.natrajwebdesign.com/pricing.php",
+      "client_reference_id": null,
+      "client_secret": null,
+      "collected_information": {
+        "business_name": null,
+        "individual_name": null,
+        "shipping_details": null
+      },
+      "consent": null,
+      "consent_collection": null,
+      "created": 1771060726,
+      "currency": "usd",
+      "currency_conversion": null,
+      "custom_fields": [],
+      "custom_text": {
+        "after_submit": null,
+        "shipping_address": null,
+        "submit": null,
+        "terms_of_service_acceptance": null
+      },
+      "customer": null,
+      "customer_account": null,
+      "customer_creation": "if_required",
+      "customer_details": {
+        "address": {
+          "city": "shl",
+          "country": "IN",
+          "line1": "bihta",
+          "line2": null,
+          "postal_code": "811105",
+          "state": "BR"
+        },
+        "business_name": null,
+        "email": "devnyadav1988@gmail.com",
+        "individual_name": null,
+        "name": "dev yadav",
+        "phone": null,
+        "tax_exempt": "none",
+        "tax_ids": []
+      },
+      "customer_email": "devnyadav1988@gmail.com",
+      "discounts": [],
+      "expires_at": 1771147126,
+      "invoice": null,
+      "invoice_creation": {
+        "enabled": false,
+        "invoice_data": {
+          "account_tax_ids": null,
+          "custom_fields": null,
+          "description": null,
+          "footer": null,
+          "issuer": null,
+          "metadata": {},
+          "rendering_options": null
+        }
+      },
+      "livemode": false,
+      "locale": null,
+      "metadata": {
+        "plan_id": "2",
+        "user_id": "1",
+        "order_id": "20"
+      },
+      "mode": "payment",
+      "origin_context": null,
+      "payment_intent": "pi_1T0f0PCslrdW3yBMvagPQ7KM",
+      "payment_link": null,
+      "payment_method_collection": "if_required",
+      "payment_method_configuration_details": null,
+      "payment_method_options": {
+        "card": {
+          "request_three_d_secure": "automatic"
+        }
+      },
+      "payment_method_types": [
+        "card"
+      ],
+      "payment_status": "paid",
+      "permissions": null,
+      "phone_number_collection": {
+        "enabled": false
+      },
+      "recovered_from": null,
+      "saved_payment_method_options": null,
+      "setup_intent": null,
+      "shipping": null,
+      "shipping_address_collection": null,
+      "shipping_options": [],
+      "shipping_rate": null,
+      "status": "complete",
+      "submit_type": null,
+      "subscription": null,
+      "success_url": "https://ppc.natrajwebdesign.com/success.php?session_id={CHECKOUT_SESSION_ID}",
+      "total_details": {
+        "amount_discount": 0,
+        "amount_shipping": 0,
+        "amount_tax": 0
+      },
+      "ui_mode": "hosted",
+      "url": null,
+      "wallet_options": null
+    }
+  },
+  "livemode": false,
+  "pending_webhooks": 1,
+  "request": {
+    "id": null,
+    "idempotency_key": null
+  },
+  "type": "checkout.session.completed"
+}
+Checkout completed for: devnyadav1988@gmail.com
+Update executed OK
+
+License generated: EE7834DA-2F1870ED-D6FD28E6
