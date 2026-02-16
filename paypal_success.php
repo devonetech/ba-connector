@@ -3,8 +3,8 @@ require_once __DIR__ . '/app/config/config.php';
 require_once __DIR__ . '/app/core/Database.php';
 require_once __DIR__ . '/app/core/Auth.php';
 require_once __DIR__ . '/app/core/LicenseService.php';
-
-LicenseService::createLicense($conn, $order_id, $user_id, $plan);
+require_once __DIR__ . '/app/core/Helper.php';
+require_once __DIR__ . '/app/core/EmailTemplate.php';
 
 Auth::requireLogin();
 
@@ -24,10 +24,12 @@ $paypal = $stmt->fetch(PDO::FETCH_ASSOC);
 
 $config = json_decode($paypal['config'], true);
 
-$base = $config['mode'] === 'sandbox'
-    ? 'https://api-m.sandbox.paypal.com'
-    : 'https://api-m.paypal.com';
+$mode = ($paypal['mode'] ?? 'test') === 'live' ? 'live' : 'test';
+$base = $mode === 'live'
+    ? 'https://api-m.paypal.com'
+    : 'https://api-m.sandbox.paypal.com';
 
+ $logFile = __DIR__ . '/paypal_log.txt';
 /* Get Access Token */
 $ch = curl_init();
 curl_setopt($ch, CURLOPT_URL, $base . "/v1/oauth2/token");
@@ -58,6 +60,7 @@ $response = curl_exec($ch);
 $capture = json_decode($response, true);
 
 if (!isset($capture['status']) || $capture['status'] !== 'COMPLETED') {
+    @file_put_contents($logFile, "[".date('c')."] capture_error ".$response."\n", FILE_APPEND);
     die("Payment not completed.");
 }
 
@@ -70,8 +73,6 @@ ORDER BY id DESC LIMIT 1
 ");
 $order_stmt->execute([$_SESSION['user_id']]);
 
-$order_id = $conn->lastInsertId();
-
 /* Get order */
 $get_order = $conn->prepare("
 SELECT * FROM orders
@@ -81,34 +82,25 @@ ORDER BY id DESC LIMIT 1
 $get_order->execute([$_SESSION['user_id']]);
 $order = $get_order->fetch(PDO::FETCH_ASSOC);
 
-/* Generate License */
 $plan_stmt = $conn->prepare("SELECT * FROM plans WHERE id=?");
 $plan_stmt->execute([$order['plan_id']]);
 $plan = $plan_stmt->fetch(PDO::FETCH_ASSOC);
 
-$license_key = strtoupper(bin2hex(random_bytes(8)));
+LicenseService::createLicense($conn, $order['user_id'], $order['id'], $plan);
 
-$expires = null;
+/* Send email with license key */
+$lk = $conn->prepare("SELECT license_key FROM licenses WHERE order_id=?");
+$lk->execute([$order['id']]);
+$license_key = $lk->fetchColumn();
 
-if ($plan['billing_type'] === 'monthly') {
-    $expires = date('Y-m-d', strtotime('+1 month'));
+$user_stmt = $conn->prepare("SELECT email FROM users WHERE id=?");
+$user_stmt->execute([$order['user_id']]);
+$email = $user_stmt->fetchColumn();
+
+if ($email && $license_key) {
+    list($subj, $html) = EmailTemplate::get('payment_success', ['plan_name' => $plan['name'] ?? '', 'license_key' => $license_key]);
+    Helper::sendMail($email, $subj, $html);
 }
-elseif ($plan['billing_type'] === 'yearly') {
-    $expires = date('Y-m-d', strtotime('+1 year'));
-}
-
-$license_stmt = $conn->prepare("
-INSERT INTO licenses (user_id, order_id, license_key, status, expires_at, site_limit)
-VALUES (?, ?, ?, 'active', ?, ?)
-");
-
-$license_stmt->execute([
-    $order['user_id'],
-    $order['id'],
-    $license_key,
-    $expires,
-    $plan['site_limit']
-]);
 
 ?>
 

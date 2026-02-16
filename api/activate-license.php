@@ -1,6 +1,8 @@
 <?php
 require_once __DIR__ . '/../app/config/config.php';
 require_once __DIR__ . '/../app/core/Database.php';
+require_once __DIR__ . '/../app/core/Helper.php';
+require_once __DIR__ . '/../app/core/EmailTemplate.php';
 
 header('Content-Type: application/json');
 
@@ -24,12 +26,12 @@ if (!$license) {
     exit;
 }
 
-if ($license['status'] !== 'active') {
+if (($license['status'] ?? '') !== 'active') {
     echo json_encode(['status' => 'invalid', 'message' => 'License inactive']);
     exit;
 }
 
-if (strtotime($license['expires_at']) < time()) {
+if (!empty($license['expires_at']) && strtotime($license['expires_at']) < time()) {
     echo json_encode(['status' => 'expired', 'message' => 'License expired']);
     exit;
 }
@@ -74,5 +76,14 @@ $insert = $conn->prepare("
     VALUES (?,?)
 ");
 $insert->execute([$license['id'], $domain]);
+
+/* Send activation confirmation with license key and domain */
+$user_stmt = $conn->prepare("SELECT email FROM users WHERE id=?");
+$user_stmt->execute([$license['user_id']]);
+$email = $user_stmt->fetchColumn();
+if ($email) {
+    list($subj, $html) = EmailTemplate::get('license_activated', ['license_key' => $license['license_key'], 'domain' => $domain]);
+    Helper::sendMail($email, $subj, $html);
+}
 
 echo json_encode(['status' => 'activated']);

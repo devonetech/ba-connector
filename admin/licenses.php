@@ -111,12 +111,11 @@ $licenses = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 <?php foreach($licenses as $license): 
 
-$status = $license['status'];
-
-if ($status === 'active' && strtotime($license['expires_at']) < time()) {
+$status = $license['status'] ?? 'active';
+$expiryTs = !empty($license['expires_at']) ? strtotime($license['expires_at']) : null;
+if ($status === 'active' && $expiryTs && $expiryTs < time()) {
     $status = 'expired';
 }
-
 
 $site_limit = $license['site_limit'] ?? 0;
 $activations = $license['activations'] ?? 0;
@@ -125,12 +124,12 @@ $activations = $license['activations'] ?? 0;
 
 <tr class="border-t hover:bg-gray-50">
 
-<td class="p-4"><?= htmlspecialchars($license['email']) ?></td>
+<td class="p-4"><?= htmlspecialchars($license['email'] ?? '') ?></td>
 
-<td class="p-4"><?= htmlspecialchars($license['plan_name']) ?></td>
+<td class="p-4"><?= htmlspecialchars($license['plan_name'] ?? '') ?></td>
 
 <td class="p-4 font-mono text-xs">
-<?= htmlspecialchars($license['license_key']) ?>
+<?= htmlspecialchars($license['license_key'] ?? '') ?>
 </td>
 
 <td class="p-4">
@@ -145,7 +144,7 @@ $activations = $license['activations'] ?? 0;
 <?php endif; ?>
 </td>
 
-<td class="p-4"><?= htmlspecialchars($license['expires_at']) ?></td>
+<td class="p-4"><?= htmlspecialchars($license['expires_at'] ?? 'No expiry') ?></td>
 
 <td class="p-4 font-semibold">
 <?= $activations ?> / <?= $site_limit ?>

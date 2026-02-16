@@ -6,7 +6,10 @@ class PayPalPayment {
     {
         $config = json_decode($gateway['config'], true);
 
-        if (!$config || empty($config['public_key']) || empty($config['secret_key'])) {
+        $clientId = $config['client_id'] ?? ($config['public_key'] ?? null);
+        $clientSecret = $config['client_secret'] ?? ($config['secret_key'] ?? null);
+
+        if (!$config || empty($clientId) || empty($clientSecret)) {
             return false;
         }
 
@@ -16,6 +19,8 @@ class PayPalPayment {
             ? "https://api-m.paypal.com"
             : "https://api-m.sandbox.paypal.com";
 
+        $logFile = dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'paypal_log.txt';
+
         /* ========================
            GET ACCESS TOKEN
         ======================== */
@@ -24,19 +29,21 @@ class PayPalPayment {
         curl_setopt_array($ch, [
             CURLOPT_URL => $base . "/v1/oauth2/token",
             CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_USERPWD => $config['public_key'] . ":" . $config['secret_key'],
+            CURLOPT_USERPWD => $clientId . ":" . $clientSecret,
             CURLOPT_POSTFIELDS => "grant_type=client_credentials",
             CURLOPT_POST => true
         ]);
 
         $response = curl_exec($ch);
+        $curlErr = curl_error($ch);
         curl_close($ch);
 
         $json = json_decode($response, true);
 
         if (!isset($json['access_token'])) {
-               return false;
-           }
+            @file_put_contents($logFile, "[".date('c')."] token_error ".($curlErr ?: $response)."\n", FILE_APPEND);
+            return false;
+        }
 
         $accessToken = $json['access_token'];
 
@@ -72,11 +79,13 @@ class PayPalPayment {
         ]);
 
         $response = curl_exec($ch);
+        $curlErr = curl_error($ch);
         curl_close($ch);
 
         $result = json_decode($response, true);
 
         if (!isset($result['links'])) {
+            @file_put_contents($logFile, "[".date('c')."] create_error ".($curlErr ?: $response)."\n", FILE_APPEND);
             return false;
         }
 
@@ -89,6 +98,7 @@ class PayPalPayment {
             }
         }
 
+        @file_put_contents($logFile, "[".date('c')."] no_approve_link ".json_encode($result)."\n", FILE_APPEND);
         return false;
     }
 }

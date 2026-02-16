@@ -54,6 +54,7 @@ $payments = $payment_stmt->fetchAll(PDO::FETCH_ASSOC);
     <h2 class="text-2xl font-bold mb-8">BA Connector</h2>
 
     <ul class="space-y-4">
+        <li><a href="index.php" class="block hover:text-gray-300">← Back to Site</a></li>
         <li><a href="#overview" class="block hover:text-gray-300">Overview</a></li>
         <li><a href="#licenses" class="block hover:text-gray-300">Licenses</a></li>
         <li><a href="#payments" class="block hover:text-gray-300">Payments</a></li>
@@ -100,9 +101,10 @@ Welcome, <?php echo htmlspecialchars($user['name']); ?>
 <?php foreach($licenses as $license): ?>
 
 <?php
-$is_expired = strtotime($license['expires_at']) < time();
-$status = $is_expired ? 'Expired' : 'Active';
-$days_left = floor((strtotime($license['expires_at']) - time()) / 86400);
+$expiryTs = $license['expires_at'] ? strtotime($license['expires_at']) : null;
+$is_expired = $expiryTs ? ($expiryTs < time()) : false;
+$status = $expiryTs ? ($is_expired ? 'Expired' : 'Active') : 'Active';
+$days_left = $expiryTs ? floor(($expiryTs - time()) / 86400) : null;
 
 $activation_stmt = $conn->prepare("SELECT * FROM license_activations WHERE license_id=?");
 $activation_stmt->execute([$license['id']]);
@@ -141,8 +143,8 @@ Copy
 
 <div>
 <p class="text-gray-500">Expires</p>
-<p class="font-semibold"><?php echo $license['expires_at']; ?></p>
-<?php if(!$is_expired): ?>
+<p class="font-semibold"><?php echo $license['expires_at'] ?: 'No expiry'; ?></p>
+<?php if($days_left !== null && !$is_expired): ?>
 <p class="text-xs text-gray-400"><?php echo $days_left; ?> days left</p>
 <?php endif; ?>
 </div>

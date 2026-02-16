@@ -1,7 +1,9 @@
 <?php
 require_once __DIR__ . '/app/config/config.php';
 require_once __DIR__ . '/app/core/Database.php';
+require_once __DIR__ . '/app/core/Helper.php';
 require_once __DIR__ . '/vendor/autoload.php';
+require_once __DIR__ . '/app/core/EmailTemplate.php';
 
 use Stripe\Webhook;
 
@@ -115,7 +117,28 @@ if ($event->type === 'checkout.session.completed') {
             ]);
 
             file_put_contents("webhook_log.txt", "\nLicense generated: ".$license_key."\n", FILE_APPEND);
+
+            list($subj, $html) = EmailTemplate::get('payment_success', ['plan_name' => $plan['name'] ?? '', 'license_key' => $license_key]);
+            Helper::sendMail($email, $subj, $html);
         }
+    }
+}
+
+if ($event->type === 'payment_intent.payment_failed') {
+    $obj = $event->data->object;
+    $email = $obj->charges->data[0]->billing_details->email ?? null;
+    if ($email) {
+        list($subj, $html) = EmailTemplate::get('payment_failed', []);
+        Helper::sendMail($email, $subj, $html);
+    }
+}
+
+if ($event->type === 'payment_intent.processing' || $event->type === 'checkout.session.async_payment_succeeded') {
+    $obj = $event->data->object;
+    $email = $obj->customer_email ?? ($obj->charges->data[0]->billing_details->email ?? null);
+    if ($email) {
+        list($subj, $html) = EmailTemplate::get('payment_pending', []);
+        Helper::sendMail($email, $subj, $html);
     }
 }
 

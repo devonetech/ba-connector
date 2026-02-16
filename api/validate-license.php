@@ -23,12 +23,12 @@ if (!$license) {
     exit;
 }
 
-if ($license['status'] !== 'active') {
+if (($license['status'] ?? '') !== 'active') {
     echo json_encode(['status' => 'invalid', 'message' => 'License not active']);
     exit;
 }
 
-if (strtotime($license['expires_at']) < time()) {
+if (!empty($license['expires_at']) && strtotime($license['expires_at']) < time()) {
     echo json_encode(['status' => 'expired', 'message' => 'License expired']);
     exit;
 }

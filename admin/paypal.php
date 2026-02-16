@@ -19,23 +19,23 @@ $config = $paypal && $paypal['config']
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $data = [
-        'mode' => $_POST['mode'],
-        'client_id' => $_POST['client_id'],
-        'client_secret' => $_POST['client_secret']
-    ];
+    $mode = ($_POST['mode'] ?? 'sandbox') === 'live' ? 'live' : 'test';
 
-    $json = json_encode($data);
+    $json = json_encode([
+        'client_id' => $_POST['client_id'] ?? '',
+        'client_secret' => $_POST['client_secret'] ?? ''
+    ]);
 
     $update = $conn->prepare("
         UPDATE payment_gateways 
-        SET config=?, is_enabled=? 
+        SET config=?, is_enabled=?, mode=?
         WHERE name='paypal'
     ");
 
     $update->execute([
         $json,
-        isset($_POST['enabled']) ? 1 : 0
+        isset($_POST['enabled']) ? 1 : 0,
+        $mode
     ]);
 
     header("Location: paypal.php?success=1");
@@ -60,8 +60,8 @@ Settings saved successfully.
 
 <label class="block mb-2 font-semibold">Mode</label>
 <select name="mode" class="border p-2 rounded w-full mb-4">
-<option value="sandbox" <?= ($config['mode'] ?? '')=='sandbox'?'selected':'' ?>>Sandbox</option>
-<option value="live" <?= ($config['mode'] ?? '')=='live'?'selected':'' ?>>Live</option>
+<option value="sandbox" <?= ($paypal['mode'] ?? '')=='test'?'selected':'' ?>>Sandbox</option>
+<option value="live" <?= ($paypal['mode'] ?? '')=='live'?'selected':'' ?>>Live</option>
 </select>
 
 <label class="block mb-2 font-semibold">Client ID</label>

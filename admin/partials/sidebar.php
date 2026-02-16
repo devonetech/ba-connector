@@ -46,6 +46,12 @@ $current = basename($_SERVER['PHP_SELF']);
                     Plans
                 </a>
             </li>
+            <li>
+                <a href="tickets.php"
+                class="block px-4 py-2 rounded <?= ($current=='tickets.php' || $current=='view-ticket.php') ? 'bg-indigo-900' : 'hover:bg-indigo-600' ?>">
+                    Tickets
+                </a>
+            </li>
 
             <li>
                 <a href="settings.php"
@@ -54,22 +60,7 @@ $current = basename($_SERVER['PHP_SELF']);
                 </a>
             </li>
 
-            <div class="mt-6 text-xs uppercase text-indigo-200 px-4">
-                Payment Methods
-            </div>
-
-            <li>
-                <a href="stripe.php"
-                class="block px-4 py-2 rounded <?= $current=='stripe.php' ? 'bg-indigo-900' : 'hover:bg-indigo-600' ?>">
-                    Stripe Settings
-                </a>
-            </li>
-			<li>
-                <a href="paypal.php" class="block hover:text-gray-300">
-                   PayPal Settings
-                 </a>
-            </li>
-
+            
 
             <li class="mt-4">
                 <a href="../dashboard.php"
